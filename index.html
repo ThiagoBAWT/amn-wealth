@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AMN Wealth — Multi Family Office</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#060d1f',
+              900: '#0a1328',
+              800: '#0f1b3d',
+              700: '#162350',
+              600: '#1e2f6b',
+            },
+            gold: {
+              100: '#f5edd8',
+              200: '#e8d5a8',
+              300: '#d4b87a',
+              400: '#c9a96e',
+              500: '#b8904a',
+            },
+            cream: '#faf8f4',
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          letterSpacing: {
+            tightest: '-0.04em',
+            widest2: '0.2em',
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #0a1328; }
+
+    /* SVG noise grain */
+    .grain::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      pointer-events: none;
+      z-index: 1;
+      border-radius: inherit;
+    }
+
+    .hero-bg {
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 50%, rgba(201,169,110,0.07) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 80% at 85% 20%, rgba(15,27,61,0.6) 0%, transparent 60%),
+        radial-gradient(ellipse 100% 100% at 50% 100%, rgba(6,13,31,0.9) 0%, transparent 70%),
+        linear-gradient(160deg, #0a1328 0%, #0f1b3d 40%, #0a1328 100%);
+    }
+
+    .section-bg {
+      background:
+        radial-gradient(ellipse 70% 50% at 90% 10%, rgba(201,169,110,0.05) 0%, transparent 60%),
+        #060d1f;
+    }
+
+    .card-surface {
+      background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%);
+      border: 1px solid rgba(201,169,110,0.12);
+      backdrop-filter: blur(4px);
+    }
+
+    .gold-line {
+      background: linear-gradient(90deg, transparent, #c9a96e, transparent);
+      height: 1px;
+    }
+
+    .nav-link {
+      color: rgba(250,248,244,0.65);
+      transition: color 0.25s cubic-bezier(0.34,1.56,0.64,1);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8125rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    .nav-link:hover { color: #c9a96e; }
+    .nav-link:focus-visible { outline: 2px solid #c9a96e; outline-offset: 4px; border-radius: 2px; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #c9a96e 0%, #b8904a 100%);
+      color: #0a1328;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      padding: 14px 36px;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s ease;
+      box-shadow: 0 4px 20px rgba(201,169,110,0.25), 0 1px 4px rgba(0,0,0,0.3);
+    }
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(201,169,110,0.35), 0 2px 8px rgba(0,0,0,0.4); }
+    .btn-primary:hover::after { opacity: 1; }
+    .btn-primary:active { transform: translateY(0); }
+    .btn-primary:focus-visible { outline: 2px solid #c9a96e; outline-offset: 4px; }
+
+    .btn-outline {
+      background: transparent;
+      color: #c9a96e;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      padding: 13px 36px;
+      border: 1px solid rgba(201,169,110,0.45);
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .btn-outline:hover { background: rgba(201,169,110,0.08); border-color: #c9a96e; transform: translateY(-2px); }
+    .btn-outline:active { transform: translateY(0); }
+    .btn-outline:focus-visible { outline: 2px solid #c9a96e; outline-offset: 4px; }
+
+    .specialty-card {
+      transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .specialty-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(201,169,110,0.35) !important;
+      box-shadow: 0 12px 40px rgba(6,13,31,0.6), 0 2px 8px rgba(201,169,110,0.1);
+    }
+
+    .stat-num {
+      background: linear-gradient(135deg, #e8d5a8 0%, #c9a96e 50%, #b8904a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .scroll-reveal.will-animate {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    .scroll-reveal.will-animate.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .divider-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: rgba(201,169,110,0.5);
+      font-size: 0.55rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero-heading { font-size: clamp(2.5rem, 10vw, 4.5rem) !important; }
+    }
+
+    /* ── Spotlight Background (translated from framer-motion component) ── */
+    .spotlight-overlay {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .spotlight {
+      position: absolute;
+      border-radius: 50%;
+      will-change: transform, opacity;
+    }
+
+    /* Left spotlight — gold tint, 12s, mirrors x/y/rotate from component */
+    .spotlight-left {
+      width: 720px;
+      height: 720px;
+      background: radial-gradient(ellipse at center,
+        rgba(201,169,110,0.14) 0%,
+        rgba(201,169,110,0.06) 40%,
+        transparent 70%
+      );
+      filter: blur(72px);
+      top: 50%;
+      left: 28%;
+      transform: translate(-50%, -50%) rotate(0deg);
+      animation: spot-left 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes spot-left {
+      0%   { transform: translate(-50%, -50%) rotate(0deg);   opacity: 0.85; }
+      33%  { transform: translate(-30%, -70%) rotate(15deg);  opacity: 1;    }
+      66%  { transform: translate(-70%, -30%) rotate(-15deg); opacity: 0.7;  }
+      100% { transform: translate(-50%, -50%) rotate(0deg);   opacity: 0.85; }
+    }
+
+    /* Mid spotlight — soft blue-white, 15s, 3s delay */
+    .spotlight-mid {
+      width: 960px;
+      height: 640px;
+      background: radial-gradient(ellipse at center,
+        rgba(200,215,255,0.055) 0%,
+        rgba(180,200,255,0.02)  45%,
+        transparent 70%
+      );
+      filter: blur(90px);
+      top: 42%;
+      left: 58%;
+      transform: translate(0%, 0%) rotate(-20deg);
+      animation: spot-mid 15s ease-in-out infinite alternate;
+      animation-delay: 3s;
+    }
+
+    @keyframes spot-mid {
+      0%   { transform: translate(0%,   0%)  rotate(-20deg); opacity: 0.6; }
+      33%  { transform: translate(20%,  30%) rotate(0deg);   opacity: 0.8; }
+      66%  { transform: translate(-20%, 10%) rotate(20deg);  opacity: 0.5; }
+      100% { transform: translate(0%,   0%)  rotate(-20deg); opacity: 0.6; }
+    }
+
+    /* Right spotlight — warm gold, 18s, 5s delay */
+    .spotlight-right {
+      width: 580px;
+      height: 580px;
+      background: radial-gradient(ellipse at center,
+        rgba(201,169,110,0.11) 0%,
+        rgba(184,144,74,0.04)  45%,
+        transparent 70%
+      );
+      filter: blur(64px);
+      top: 20%;
+      left: 80%;
+      transform: translate(0%, 0%) rotate(10deg);
+      animation: spot-right 18s ease-in-out infinite alternate;
+      animation-delay: 5s;
+    }
+
+    @keyframes spot-right {
+      0%   { transform: translate(0%,   0%)   rotate(10deg);  opacity: 0.7; }
+      33%  { transform: translate(-30%, -20%) rotate(-10deg); opacity: 0.9; }
+      66%  { transform: translate(10%,  20%)  rotate(25deg);  opacity: 0.55;}
+      100% { transform: translate(0%,   0%)   rotate(10deg);  opacity: 0.7; }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased">
+
+  <!-- ── NAVBAR ── -->
+  <nav class="fixed top-0 left-0 right-0 z-50" style="background: rgba(10,19,40,0.88); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(201,169,110,0.1);">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
+      <img src="amn-png.png" alt="AMN Wealth" style="height: 32px; width: auto; filter: invert(1) brightness(0.92);" />
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#about" class="nav-link">Sobre</a>
+        <a href="#especialidades" class="nav-link">Especialidades</a>
+        <a href="#publico" class="nav-link">Público</a>
+        <a href="#contato" class="nav-link">Contato</a>
+      </div>
+      <a href="#contato" class="btn-primary text-xs hidden md:inline-flex">Agendar Conversa</a>
+      <!-- Mobile hamburger placeholder -->
+      <button class="md:hidden flex flex-col gap-1.5 p-2 focus-visible:outline-2 focus-visible:outline-gold-400" aria-label="Menu">
+        <span class="block w-5 h-0.5 bg-gold-300"></span>
+        <span class="block w-5 h-0.5 bg-gold-300"></span>
+        <span class="block w-3.5 h-0.5 bg-gold-300"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="hero-bg grain relative min-h-screen flex flex-col justify-center pt-16 overflow-hidden">
+    <!-- Spotlight Background -->
+    <div class="spotlight-overlay">
+      <div class="spotlight spotlight-left"></div>
+      <div class="spotlight spotlight-mid"></div>
+      <div class="spotlight spotlight-right"></div>
+    </div>
+    <!-- decorative ring -->
+    <div class="absolute" style="width:700px;height:700px;border-radius:50%;border:1px solid rgba(201,169,110,0.06);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;"></div>
+    <div class="absolute" style="width:450px;height:450px;border-radius:50%;border:1px solid rgba(201,169,110,0.09);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6 md:px-10 py-24 grid md:grid-cols-2 gap-16 items-center">
+      <!-- Left -->
+      <div>
+        <p class="text-gold-400 font-sans text-xs tracking-widest2 uppercase mb-6 font-medium">Multi Family Office</p>
+        <h1 class="font-serif font-light text-cream leading-none mb-6 hero-heading" style="font-size: clamp(3rem, 6vw, 5.5rem); letter-spacing: -0.03em;">
+          Plantamos em<br />
+          <em class="font-light" style="color:#c9a96e;">décadas</em><br />
+          e colhemos em<br />
+          <span style="color:rgba(250,248,244,0.55);">gerações.</span>
+        </h1>
+        <div class="gold-line w-24 mb-8"></div>
+        <p class="text-cream font-sans font-light leading-relaxed mb-10 max-w-lg" style="color:rgba(250,248,244,0.65);font-size:1.0625rem;line-height:1.75;">
+          Uma caixa de ferramentas patrimonial robusta para cada família.
+          Soluções verdadeiramente sob medida, sem conflito de interesse e
+          com foco em longo prazo.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#contato" class="btn-primary inline-block">Agendar uma conversa</a>
+          <a href="#especialidades" class="btn-outline inline-block">Nossas especialidades</a>
+        </div>
+      </div>
+
+      <!-- Right — stats -->
+      <div class="flex flex-col gap-6">
+        <div class="card-surface relative rounded-sm p-8 grain">
+          <p class="font-sans text-xs tracking-widest2 uppercase mb-1" style="color:rgba(201,169,110,0.6);">Foco de atendimento</p>
+          <p class="stat-num font-serif font-light" style="font-size: 3.5rem; line-height:1; letter-spacing:-0.03em;">R$ 2M – 10M</p>
+          <p class="font-sans text-sm mt-2" style="color:rgba(250,248,244,0.45);">Ticket patrimonial por família</p>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="card-surface rounded-sm p-6 grain">
+            <p class="stat-num font-serif font-light" style="font-size:2.5rem;line-height:1;letter-spacing:-0.03em;">9</p>
+            <p class="font-sans text-xs mt-1" style="color:rgba(250,248,244,0.45);">Áreas de especialidade</p>
+          </div>
+          <div class="card-surface rounded-sm p-6 grain">
+            <p class="stat-num font-serif font-light" style="font-size:2.5rem;line-height:1;letter-spacing:-0.03em;">1B</p>
+            <p class="font-sans text-xs mt-1" style="color:rgba(250,248,244,0.45);">Meta AUM nos próx. 7 anos</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-40">
+      <span class="font-sans text-xs tracking-widest2 uppercase" style="color:#c9a96e;font-size:0.625rem;">Scroll</span>
+      <div style="width:1px;height:40px;background:linear-gradient(to bottom,#c9a96e,transparent);"></div>
+    </div>
+  </section>
+
+  <!-- ── DIVIDER STRIP ── -->
+  <div style="background:#060d1f;border-top:1px solid rgba(201,169,110,0.1);border-bottom:1px solid rgba(201,169,110,0.1);">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 py-4 flex flex-wrap gap-6 md:gap-0 md:justify-between items-center">
+      <span class="divider-item"><span style="display:inline-block;width:4px;height:4px;border-radius:50%;background:#c9a96e;"></span><span class="font-sans text-xs tracking-widest2 uppercase" style="color:rgba(250,248,244,0.35);">Renda Fixa</span></span>
+      <span class="divider-item"><span style="display:inline-block;width:4px;height:4px;border-radius:50%;background:#c9a96e;"></span><span class="font-sans text-xs tracking-widest2 uppercase" style="color:rgba(250,248,244,0.35);">Renda Variável</span></span>
+      <span class="divider-item"><span style="display:inline-block;width:4px;height:4px;border-radius:50%;background:#c9a96e;"></span><span class="font-sans text-xs tracking-widest2 uppercase" style="color:rgba(250,248,244,0.35);">Previdência</span></span>
+      <span class="divider-item"><span style="display:inline-block;width:4px;height:4px;border-radius:50%;background:#c9a96e;"></span><span class="font-sans text-xs tracking-widest2 uppercase" style="color:rgba(250,248,244,0.35);">Internacional</span></span>
+      <span class="divider-item"><span style="display:inline-block;width:4px;height:4px;border-radius:50%;background:#c9a96e;"></span><span class="font-sans text-xs tracking-widest2 uppercase" style="color:rgba(250,248,244,0.35);">Private Equity</span></span>
+      <span class="divider-item"><span style="display:inline-block;width:4px;height:4px;border-radius:50%;background:#c9a96e;"></span><span class="font-sans text-xs tracking-widest2 uppercase" style="color:rgba(250,248,244,0.35);">Imobiliário</span></span>
+    </div>
+  </div>
+
+  <!-- ── ABOUT / MISSION ── -->
+  <section id="about" class="section-bg relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 py-28 grid md:grid-cols-2 gap-20 items-center">
+      <!-- Left text -->
+      <div class="scroll-reveal">
+        <p class="font-sans text-xs tracking-widest2 uppercase mb-5 font-medium" style="color:#c9a96e;">Nossa Missão</p>
+        <h2 class="font-serif font-light text-cream mb-6" style="font-size:clamp(2rem,4vw,3.25rem);line-height:1.1;letter-spacing:-0.03em;">
+          Coerência e formação patrimonial, sem atalhos.
+        </h2>
+        <div class="gold-line w-20 mb-8"></div>
+        <p class="font-sans font-light leading-relaxed mb-6" style="color:rgba(250,248,244,0.6);font-size:1rem;line-height:1.8;">
+          Formei patrimônio com coerência e fugindo de ciladas e custos desnecessários.
+          É o que busco entregar — soluções que sejam de fato sob medida, de crédito
+          até estruturações complexas que façam sentido para cada família.
+        </p>
+        <p class="font-sans font-light leading-relaxed" style="color:rgba(250,248,244,0.6);font-size:1rem;line-height:1.8;">
+          Nosso foco é o atendimento de longo prazo e eliminar completamente o conflito
+          de interesse. Cada recomendação existe para o benefício do cliente, não do assessor.
+        </p>
+      </div>
+      <!-- Right — values cards -->
+      <div class="flex flex-col gap-4 scroll-reveal" style="transition-delay:0.15s;">
+        <div class="card-surface rounded-sm p-6 grain relative">
+          <div class="flex items-start gap-4">
+            <div class="mt-1 flex-shrink-0" style="width:32px;height:32px;border:1px solid rgba(201,169,110,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
+            <div>
+              <h3 class="font-serif font-medium text-cream text-lg mb-2">Coerência</h3>
+              <p class="font-sans text-sm font-light" style="color:rgba(250,248,244,0.5);line-height:1.7;">Cada recomendação sustentada por lógica financeira sólida, não por comissão ou produto do mês.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card-surface rounded-sm p-6 grain relative">
+          <div class="flex items-start gap-4">
+            <div class="mt-1 flex-shrink-0" style="width:32px;height:32px;border:1px solid rgba(201,169,110,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div>
+              <h3 class="font-serif font-medium text-cream text-lg mb-2">Respeito pelo legado</h3>
+              <p class="font-sans text-sm font-light" style="color:rgba(250,248,244,0.5);line-height:1.7;">O que cada família construiu é único. Tratamos seu patrimônio com o respeito que o esforço de gerações merece.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card-surface rounded-sm p-6 grain relative">
+          <div class="flex items-start gap-4">
+            <div class="mt-1 flex-shrink-0" style="width:32px;height:32px;border:1px solid rgba(201,169,110,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <h3 class="font-serif font-medium text-cream text-lg mb-2">Sem conflito de interesse</h3>
+              <p class="font-sans text-sm font-light" style="color:rgba(250,248,244,0.5);line-height:1.7;">Estrutura independente que trabalha exclusivamente para o cliente, com transparência total em cada decisão.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SPECIALTIES ── -->
+  <section id="especialidades" style="background:#0a1328;">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 py-28">
+      <div class="text-center mb-16 scroll-reveal">
+        <p class="font-sans text-xs tracking-widest2 uppercase mb-4 font-medium" style="color:#c9a96e;">O que oferecemos</p>
+        <h2 class="font-serif font-light text-cream" style="font-size:clamp(2rem,4vw,3rem);letter-spacing:-0.03em;line-height:1.1;">
+          Uma caixa de ferramentas<br /><em>patrimonial completa.</em>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
+        <!-- Card 1 -->
+        <div class="specialty-card card-surface rounded-sm p-7 grain relative">
+          <div class="mb-5" style="width:44px;height:44px;background:rgba(201,169,110,0.08);border:1px solid rgba(201,169,110,0.2);border-radius:4px;display:flex;align-items:center;justify-content:center;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.4"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 8h10"/><path d="M7 12h5"/></svg>
+          </div>
+          <h3 class="font-serif font-medium text-cream text-xl mb-2">Renda Fixa</h3>
+          <p class="font-sans text-sm font-light" style="color:rgba(250,248,244,0.45);line-height:1.7;">Estratégias em títulos públicos, crédito soberano e corporativo com foco em retorno real e proteção patrimonial.</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="specialty-card card-surface rounded-sm p-7 grain relative">
+          <div class="mb-5" style="width:44px;height:44px;background:rgba(201,169,110,0.08);border:1px solid rgba(201,169,110,0.2);border-radius:4px;display:flex;align-items:center;justify-content:center;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.4"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+          </div>
+          <h3 class="font-serif font-medium text-cream text-xl mb-2">Renda Variável</h3>
+          <p class="font-sans text-sm font-light" style="color:rgba(250,248,244,0.45);line-height:1.7;">Alocação ativa em ações e fundos de longo prazo, sem perseguir modismos de curto prazo.</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="specialty-card card-surface rounded-sm p-7 grain relative">
+          <div class="mb-5" style="width:44px;height:44px;background:rgba(201,169,110,0.08);border:1px solid rgba(201,169,110,0.2);border-radius:4px;display:flex;align-items:center;justify-content:center;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3 class="font-serif font-medium text-cream text-xl mb-2">Previdência</h3>
+          <p class="font-sans text-sm font-light" style="color:rgba(250,248,244,0.45);line-height:1.7;">Planejamento previdenciário eficiente com estruturas PGBL/VGBL e fundos exclusivos adequados ao seu horizonte.</p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="specialty-card card-surface rounded-sm p-7 grain relative">
+          <div class="mb-5" style="width:44px;height:44px;background:rgba(201,169,110,0.08);border:1px solid rgba(201,169,110,0.2);border-radius:4px;display:flex;align-items:center;justify-content:center;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.4"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <h3 class="font-serif font-medium text-cream text-xl mb-2">Internacional / Offshore</h3>
+          <p class="font-sans text-sm font-light" style="color:rgba(250,248,244,0.45);line-height:1.7;">Diversificação global com estruturas offshore robustas, proteção cambial e acesso a mercados internacionais.</p>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="specialty-card card-surface rounded-sm p-7 grain relative">
+          <div class="mb-5" style="width:44px;height:44px;background:rgba(201,169,110,0.08);border:1px solid rgba(201,169,110,0.2);border-radius:4px;display:flex;align-items:center;justify-content:center;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.4"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <h3 class="font-serif font-medium text-cream text-xl mb-2">Sucessório / Holding</h3>
+          <p class="font-sans text-sm font-light" style="color:rgba(250,248,244,0.45);line-height:1.7;">Estruturação de holdings familiares, planejamento sucessório e proteção de ativos para as próximas gerações.</p>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="specialty-card card-surface rounded-sm p-7 grain relative">
+          <div class="mb-5" style="width:44px;height:44px;background:rgba(201,169,110,0.08);border:1px solid rgba(201,169,110,0.2);border-radius:4px;display:flex;align-items:center;justify-content:center;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.4"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          </div>
+          <h3 class="font-serif font-medium text-cream text-xl mb-2">Crédito Privado</h3>
+          <p class="font-sans text-sm font-light" style="color:rgba(250,248,244,0.45);line-height:1.7;">Acesso a debêntures, CRIs, CRAs e fundos de crédito selecionados com rigorosa análise de risco-retorno.</p>
+        </div>
+
+        <!-- Card 7 -->
+        <div class="specialty-card card-surface rounded-sm p-7 grain relative">
+          <div class="mb-5" style="width:44px;height:44px;background:rgba(201,169,110,0.08);border:1px solid rgba(201,169,110,0.2);border-radius:4px;display:flex;align-items:center;justify-content:center;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.4"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><rect x="8" y="13" width="8" height="9"/></svg>
+          </div>
+          <h3 class="font-serif font-medium text-cream text-xl mb-2">Imobiliário</h3>
+          <p class="font-sans text-sm font-light" style="color:rgba(250,248,244,0.45);line-height:1.7;">FIIs, CRIs e investimentos diretos no setor imobiliário integrados à estratégia global de alocação.</p>
+        </div>
+
+        <!-- Card 8 -->
+        <div class="specialty-card card-surface rounded-sm p-7 grain relative">
+          <div class="mb-5" style="width:44px;height:44px;background:rgba(201,169,110,0.08);border:1px solid rgba(201,169,110,0.2);border-radius:4px;display:flex;align-items:center;justify-content:center;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.4"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <h3 class="font-serif font-medium text-cream text-xl mb-2">Câmbio & Hedge</h3>
+          <p class="font-sans text-sm font-light" style="color:rgba(250,248,244,0.45);line-height:1.7;">Operações cambiais estratégicas e instrumentos de proteção para blindar o patrimônio da volatilidade.</p>
+        </div>
+
+        <!-- Card 9 -->
+        <div class="specialty-card card-surface rounded-sm p-7 grain relative">
+          <div class="mb-5" style="width:44px;height:44px;background:rgba(201,169,110,0.08);border:1px solid rgba(201,169,110,0.2);border-radius:4px;display:flex;align-items:center;justify-content:center;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.4"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <h3 class="font-serif font-medium text-cream text-xl mb-2">Private Equity</h3>
+          <p class="font-sans text-sm font-light" style="color:rgba(250,248,244,0.45);line-height:1.7;">Acesso a oportunidades em empresas privadas com potencial de valorização superior ao mercado público.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── WHO WE SERVE ── -->
+  <section id="publico" class="section-bg relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 py-28">
+      <div class="grid md:grid-cols-2 gap-20 items-center">
+        <!-- Left -->
+        <div class="scroll-reveal">
+          <p class="font-sans text-xs tracking-widest2 uppercase mb-5 font-medium" style="color:#c9a96e;">Para quem é a AMN Wealth</p>
+          <h2 class="font-serif font-light text-cream mb-6" style="font-size:clamp(2rem,4vw,3.25rem);line-height:1.1;letter-spacing:-0.03em;">
+            Quem pensa em décadas,<br />não em dias.
+          </h2>
+          <div class="gold-line w-20 mb-8"></div>
+          <p class="font-sans font-light leading-relaxed mb-8" style="color:rgba(250,248,244,0.6);font-size:1rem;line-height:1.8;">
+            Atendemos famílias com patrimônio acima de R$ 1 milhão que buscam
+            uma gestão patrimonial séria, coerente e de longo prazo — sem
+            perseguir oportunidades "imperdíveis" de curto prazo.
+          </p>
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center gap-3">
+              <span style="width:6px;height:6px;border-radius:50%;background:#c9a96e;flex-shrink:0;"></span>
+              <span class="font-sans text-sm" style="color:rgba(250,248,244,0.65);">Patrimônio a partir de R$ 1 milhão</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span style="width:6px;height:6px;border-radius:50%;background:#c9a96e;flex-shrink:0;"></span>
+              <span class="font-sans text-sm" style="color:rgba(250,248,244,0.65);">Ticket de atendimento entre R$ 2M e R$ 10M</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span style="width:6px;height:6px;border-radius:50%;background:#c9a96e;flex-shrink:0;"></span>
+              <span class="font-sans text-sm" style="color:rgba(250,248,244,0.65);">Horizonte de longo prazo como prioridade</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span style="width:6px;height:6px;border-radius:50%;background:#c9a96e;flex-shrink:0;"></span>
+              <span class="font-sans text-sm" style="color:rgba(250,248,244,0.65);">Interesse em preservar e multiplicar legado familiar</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right — quote -->
+        <div class="scroll-reveal" style="transition-delay:0.15s;">
+          <div class="card-surface rounded-sm p-10 grain relative">
+            <div class="mb-6" style="font-size:5rem;line-height:1;font-family:'Cormorant Garamond',serif;color:rgba(201,169,110,0.2);leading-trim:both;margin-top:-1rem;">"</div>
+            <p class="font-serif font-light text-cream mb-6" style="font-size:1.5rem;line-height:1.5;letter-spacing:-0.01em;margin-top:-2.5rem;">
+              Plantamos em décadas e colhemos em gerações.
+            </p>
+            <div class="gold-line w-12 mb-6"></div>
+            <div class="flex items-center gap-4">
+              <div style="width:48px;height:48px;border-radius:50%;background:rgba(201,169,110,0.1);border:1px solid rgba(201,169,110,0.25);display:flex;align-items:center;justify-content:center;">
+                <span class="font-serif font-medium" style="color:#c9a96e;font-size:1.1rem;">AN</span>
+              </div>
+              <div>
+                <p class="font-serif font-medium text-cream text-sm">Aroldo Mendonça Neto</p>
+                <p class="font-sans text-xs" style="color:rgba(250,248,244,0.4);margin-top:2px;">Sócio — AMN Wealth</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vision card -->
+          <div class="card-surface rounded-sm p-7 grain relative mt-4" style="border-color:rgba(201,169,110,0.18);">
+            <div class="flex items-start gap-4">
+              <div style="width:36px;height:36px;background:rgba(201,169,110,0.08);border:1px solid rgba(201,169,110,0.2);border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </div>
+              <div>
+                <h4 class="font-serif font-medium text-cream text-base mb-1">Nossa Visão</h4>
+                <p class="font-sans text-sm font-light" style="color:rgba(250,248,244,0.5);line-height:1.7;">Alcançar R$ 1 bilhão sob gestão nos próximos 7 anos, multiplicando patrimônio com respeito aos valores de cada família.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACT / CTA ── -->
+  <section id="contato" style="background:#060d1f;border-top:1px solid rgba(201,169,110,0.1);">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 py-28">
+      <div class="grid md:grid-cols-2 gap-20 items-start">
+        <!-- Left -->
+        <div class="scroll-reveal">
+          <p class="font-sans text-xs tracking-widest2 uppercase mb-5 font-medium" style="color:#c9a96e;">Entre em Contato</p>
+          <h2 class="font-serif font-light text-cream mb-4" style="font-size:clamp(2rem,4vw,3.25rem);line-height:1.1;letter-spacing:-0.03em;">
+            Comece uma<br />conversa honesta.
+          </h2>
+          <div class="gold-line w-20 mb-8"></div>
+          <p class="font-sans font-light leading-relaxed mb-10" style="color:rgba(250,248,244,0.55);font-size:1rem;line-height:1.8;">
+            Sem compromisso, sem pressão. Uma conversa inicial para entender
+            o seu momento patrimonial e verificar se há fit real.
+          </p>
+
+          <div class="flex flex-col gap-5">
+            <a href="mailto:aroldinho_mend@icloud.com" class="flex items-center gap-4 group">
+              <div style="width:44px;height:44px;border:1px solid rgba(201,169,110,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:border-color 0.2s ease,background 0.2s ease;" class="group-hover:border-gold-400">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <p class="font-sans text-xs tracking-widest2 uppercase mb-0.5" style="color:rgba(250,248,244,0.35);">E-mail</p>
+                <p class="font-sans text-sm" style="color:rgba(250,248,244,0.75);">aroldinho_mend@icloud.com</p>
+              </div>
+            </a>
+            <a href="https://wa.me/5521996748934" class="flex items-center gap-4 group">
+              <div style="width:44px;height:44px;border:1px solid rgba(201,169,110,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:border-color 0.2s ease,background 0.2s ease;" class="group-hover:border-gold-400">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <p class="font-sans text-xs tracking-widest2 uppercase mb-0.5" style="color:rgba(250,248,244,0.35);">WhatsApp</p>
+                <p class="font-sans text-sm" style="color:rgba(250,248,244,0.75);">+55 (21) 99674-8934</p>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right — form -->
+        <div class="card-surface rounded-sm p-8 grain scroll-reveal" style="transition-delay:0.15s;">
+          <h3 class="font-serif font-medium text-cream text-2xl mb-6">Agende uma conversa</h3>
+          <form onsubmit="return false;" class="flex flex-col gap-4">
+            <div>
+              <label class="font-sans text-xs tracking-widest2 uppercase mb-2 block" style="color:rgba(250,248,244,0.4);">Nome completo</label>
+              <input type="text" placeholder="Seu nome" class="w-full bg-transparent font-sans text-sm text-cream placeholder-gray-600 px-4 py-3 focus:outline-none transition-colors duration-200" style="border:1px solid rgba(201,169,110,0.15);border-radius:2px;color:rgba(250,248,244,0.85);"
+                onfocus="this.style.borderColor='rgba(201,169,110,0.45)'" onblur="this.style.borderColor='rgba(201,169,110,0.15)'" />
+            </div>
+            <div>
+              <label class="font-sans text-xs tracking-widest2 uppercase mb-2 block" style="color:rgba(250,248,244,0.4);">E-mail</label>
+              <input type="email" placeholder="seu@email.com" class="w-full bg-transparent font-sans text-sm placeholder-gray-600 px-4 py-3 focus:outline-none transition-colors duration-200" style="border:1px solid rgba(201,169,110,0.15);border-radius:2px;color:rgba(250,248,244,0.85);"
+                onfocus="this.style.borderColor='rgba(201,169,110,0.45)'" onblur="this.style.borderColor='rgba(201,169,110,0.15)'" />
+            </div>
+            <div>
+              <label class="font-sans text-xs tracking-widest2 uppercase mb-2 block" style="color:rgba(250,248,244,0.4);">Patrimônio aproximado</label>
+              <select class="w-full bg-transparent font-sans text-sm px-4 py-3 focus:outline-none transition-colors duration-200 appearance-none" style="border:1px solid rgba(201,169,110,0.15);border-radius:2px;color:rgba(250,248,244,0.55);background:#0a1328;"
+                onfocus="this.style.borderColor='rgba(201,169,110,0.45)'" onblur="this.style.borderColor='rgba(201,169,110,0.15)'">
+                <option value="" style="background:#0a1328;">Selecione uma faixa</option>
+                <option value="1-2" style="background:#0a1328;">R$ 1M – R$ 2M</option>
+                <option value="2-5" style="background:#0a1328;">R$ 2M – R$ 5M</option>
+                <option value="5-10" style="background:#0a1328;">R$ 5M – R$ 10M</option>
+                <option value="10+" style="background:#0a1328;">Acima de R$ 10M</option>
+              </select>
+            </div>
+            <div>
+              <label class="font-sans text-xs tracking-widest2 uppercase mb-2 block" style="color:rgba(250,248,244,0.4);">Mensagem (opcional)</label>
+              <textarea rows="3" placeholder="Conte um pouco sobre seu momento patrimonial..." class="w-full bg-transparent font-sans text-sm placeholder-gray-600 px-4 py-3 focus:outline-none transition-colors duration-200 resize-none" style="border:1px solid rgba(201,169,110,0.15);border-radius:2px;color:rgba(250,248,244,0.85);"
+                onfocus="this.style.borderColor='rgba(201,169,110,0.45)'" onblur="this.style.borderColor='rgba(201,169,110,0.15)'"></textarea>
+            </div>
+            <button type="submit" class="btn-primary w-full mt-2 text-center">Enviar mensagem</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer style="background:#040a16;border-top:1px solid rgba(201,169,110,0.08);">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+      <img src="amn-png.png" alt="AMN Wealth" style="height:26px;width:auto;filter:invert(1) brightness(0.7);opacity:0.8;" />
+      <p class="font-sans text-xs text-center" style="color:rgba(250,248,244,0.25);">© 2025 AMN Wealth · Multi Family Office · Todos os direitos reservados</p>
+      <p class="font-serif text-xs italic" style="color:rgba(201,169,110,0.4);">Plantamos em décadas e colhemos em gerações</p>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+    }, { threshold: 0.08, rootMargin: '0px 0px 9999999px 0px' });
+    document.querySelectorAll('.scroll-reveal').forEach(el => {
+      el.classList.add('will-animate');
+      observer.observe(el);
+    });
+
+    // Smooth scroll nav
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      });
+    });
+  </script>
+</body>
+</html>
